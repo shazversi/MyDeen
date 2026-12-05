@@ -2,9 +2,17 @@
 
 **Your faith. Your journey.**
 
+Designed and developed by **Shazmin Versi**
+
+## About MyDeen
+
 MyDeen is an independent Islamic mobile application designed to make Islamic resources accessible through a modern, intuitive, and inclusive platform for both Sunni and Shia Muslims.
 
-This application is a personal passion project currently under active development.
+As a Software Development student, I created MyDeen as a personal passion project that combines my interest in technology with my desire to make Islamic resources more accessible.
+
+Rather than requiring users to identify with a specific sect, MyDeen aims to provide customizable resources that allow individuals to explore their faith according to their personal preferences.
+
+This project is currently under active development.
 
 ## Features
 
@@ -13,11 +21,13 @@ This application is a personal passion project currently under active developmen
 - **Quran Reader:** Access all 114 Surahs.
 - **Arabic and English:** Toggle between Arabic text and English translations.
 - **Quran Search:** Search for Surahs by name or number.
-- **Prayer Times:** Automatically retrieve prayer times based on the user's location.
-- **Calculation Methods:** Switch between Sunni (ISNA) and Shia (Jafari) prayer calculation methods.
-- **Live Prayer Countdown:** View the time remaining until the next prayer.
-- **Hijri Calendar Date:** Display the current Islamic date.
-- **Dynamic Home Screen:** View upcoming prayers and access Islamic resources.
+- **Automatic Location Detection:** Retrieve the user's location dynamically.
+- **Prayer Times:** Display daily prayer times based on geographical location.
+- **Calculation Methods:** Switch between Sunni (ISNA) and Shia (Jafari) calculation methods.
+- **Live Prayer Countdown:** View a real-time countdown until the next prayer.
+- **Hijri Date:** Display the current Islamic date.
+- **Dynamic Home Screen:** View the upcoming prayer, countdown, and location.
+- **Shared State Management:** Synchronize prayer information across application screens.
 
 ### Upcoming Features
 
@@ -35,27 +45,27 @@ This application is a personal passion project currently under active developmen
 | Technology | Purpose |
 |---|---|
 | React Native | Mobile application development |
-| Expo | Development framework |
+| Expo | Mobile development framework |
 | TypeScript | Type-safe programming |
-| Expo Router | Navigation |
+| Expo Router | File-based navigation |
 | React Context API | Shared state management |
-| Expo Location | Location detection |
-| UmmahAPI | Quran content |
+| Expo Location | Automatic location detection |
+| UmmahAPI | Quran content and translations |
 | Aladhan API | Prayer times and Hijri dates |
 
 ## Getting Started
 
-Follow the instructions below to run MyDeen locally.
+Follow the instructions below to clone and run MyDeen locally.
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Before running the application, ensure you have the following installed:
 
 - Node.js (LTS version compatible with the project's Expo SDK)
 - npm
 - Git
 - Visual Studio Code or another code editor
-- Expo Go on your mobile device, or an iOS/Android simulator
+- Expo Go or an iOS/Android simulator
 
 ### 1. Clone the Repository
 
@@ -78,43 +88,48 @@ npx expo start
 
 ### 4. Run the Application
 
-Choose one of the following options.
+Choose one of the following methods to launch MyDeen.
 
-**Physical Device**
+#### Physical Device
 
-- Download Expo Go from the App Store or Google Play Store.
-- Connect your computer and mobile device to the same Wi-Fi network.
-- Scan the QR code displayed in the terminal.
-- Allow location access when prompted.
+1. Download Expo Go from the App Store or Google Play Store.
+2. Connect your computer and mobile device to the same Wi-Fi network.
+3. Scan the QR code displayed in your terminal.
+4. Allow location access when prompted.
 
-Your version of Expo Go must support the project's Expo SDK.
+Ensure your version of Expo Go supports the project's Expo SDK.
 
-**iOS Simulator (macOS Only)**
+#### iOS Simulator (macOS Only)
 
-- Install Xcode and an iOS simulator.
-- Start the Expo development server.
-- Press `i` in the terminal to launch the application.
+1. Install Xcode.
+2. Install and configure an iOS simulator.
+3. Start the Expo development server.
+4. Press `i` in the terminal to launch the application.
 
-**Android Emulator**
+#### Android Emulator
 
-- Install Android Studio.
-- Create and launch an Android Virtual Device.
-- Start the Expo development server.
-- Press `a` in the terminal.
+1. Install Android Studio.
+2. Create and launch an Android Virtual Device.
+3. Start the Expo development server.
+4. Press `a` in the terminal to launch the application.
 
-## Location Setup for iOS Simulator
+## Location Configuration
 
-MyDeen uses location services to calculate prayer times dynamically. The application does not use hardcoded coordinates.
+MyDeen uses Expo Location to dynamically retrieve geographical coordinates and calculate prayer times. No geographical coordinates are hardcoded into the application.
 
-If prayer times fail to load on the iOS simulator:
+### iOS Simulator Location Setup
 
-1. Open the simulator.
-2. Select **Features → Location** from the macOS menu bar.
-3. Select **Apple** or configure a custom simulated location.
+If prayer times fail to load while using the iOS simulator:
+
+1. Open the iOS simulator.
+2. Navigate to **Features → Location** in the macOS menu bar.
+3. Select **Apple** or enter a custom simulated location.
 4. Reload the application.
-5. Allow location permissions when prompted.
+5. Allow location access when prompted.
 
-Prayer times will update according to the location provided by the simulator.
+The application will automatically retrieve prayer times based on the simulated location.
+
+An active internet connection is required to retrieve Quran content and prayer times.
 
 ## Project Structure
 
@@ -122,6 +137,7 @@ Prayer times will update according to the location provided by the simulator.
 MyDeen/
 ├── assets/
 │   └── images/
+│       └── MyDeen.png
 ├── src/
 │   ├── app/
 │   │   ├── tabs/
@@ -136,37 +152,53 @@ MyDeen/
 │   └── context/
 │       └── PrayerContext.tsx
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ## External APIs
 
-MyDeen retrieves content and prayer schedules using the following APIs:
+MyDeen integrates external APIs to provide Islamic content and location-based prayer schedules.
 
-- [UmmahAPI](https://ummahapi.com/) — Quran content and translations.
-- [Aladhan API](https://aladhan.com/prayer-times-api) — Location-based prayer times and Hijri dates.
+- [UmmahAPI](https://ummahapi.com/) — Quran content, Arabic verses, and English translations.
+- [Aladhan API](https://aladhan.com/prayer-times-api) — Prayer times, calculation methods, and Hijri dates.
 
-An active internet connection is required to retrieve this information.
+## Application Screenshots
 
-## Screenshots
-
-Application screenshots will be added as development progresses.
+Screenshots will be added as development progresses.
 
 ## Development Roadmap
 
+- [x] Application branding and interface
 - [x] Home screen and navigation
 - [x] Quran integration
+- [x] Quran search functionality
 - [x] Arabic and English translation toggle
 - [x] Automatic location detection
-- [x] Sunni and Shia prayer calculation options
+- [x] Location-based prayer times
+- [x] Sunni and Shia calculation options
+- [x] Hijri date integration
+- [x] Shared prayer state management
 - [x] Live prayer countdown
+- [x] Dynamic upcoming prayer display
+- [ ] Upcoming prayer highlighting
 - [ ] Saved calculation preferences
 - [ ] Manual location selection
 - [ ] Hadith collections
 - [ ] Salah and Wudu guides
+- [ ] Duas and supplications
 - [ ] Islamic audio library
 - [ ] Prayer notifications
-- [ ] Comprehensive device testing
+- [ ] Comprehensive application testing
+
+## Author
+
+**Shazmin Versi**
+
+B.S. in Information Technology — Software Development  
+Georgia Gwinnett College
+
+MyDeen is an independently developed personal project created to strengthen my experience in mobile application development, API integration, state management, and user interface design while building something meaningful to me.
 
 ## Disclaimer
 
@@ -174,8 +206,10 @@ MyDeen is an independent personal project and is not affiliated with any existin
 
 Prayer times may vary depending on geographical location, calculation methods, and local mosque practices. Users are encouraged to consult their local mosque or religious authority when necessary.
 
-The application is currently under development and is not officially available on the App Store or Google Play Store.
+This application is currently under active development and is not officially available on the App Store or Google Play Store. Testing has primarily been conducted using the iOS simulator.
 
 ---
 
 **MyDeen — Your faith. Your journey.**
+
+Designed and developed by Shazmin Versi.
