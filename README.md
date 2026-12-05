@@ -1,56 +1,181 @@
-# Welcome to your Expo app 👋
+# MyDeen 🌙
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Your faith. Your journey.**
 
-## Get started
+MyDeen is an independent Islamic mobile application designed to make Islamic resources accessible through a modern, intuitive, and inclusive platform for both Sunni and Shia Muslims.
 
-1. Install dependencies
+This application is a personal passion project currently under active development.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+### Currently Implemented
 
-   ```bash
-   npx expo start
-   ```
+- **Quran Reader:** Access all 114 Surahs.
+- **Arabic and English:** Toggle between Arabic text and English translations.
+- **Quran Search:** Search for Surahs by name or number.
+- **Prayer Times:** Automatically retrieve prayer times based on the user's location.
+- **Calculation Methods:** Switch between Sunni (ISNA) and Shia (Jafari) prayer calculation methods.
+- **Live Prayer Countdown:** View the time remaining until the next prayer.
+- **Hijri Calendar Date:** Display the current Islamic date.
+- **Dynamic Home Screen:** View upcoming prayers and access Islamic resources.
 
-In the output, you'll find options to open the app in a
+### Upcoming Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Sunni and Shia Hadith collections
+- Salah and Wudu guides
+- Duas and supplications
+- Nasheeds, Nohas, and Latmiyas
+- Islamic frequently asked questions
+- Manual location selection
+- Saved user preferences
+- Prayer notifications
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Technology Stack
 
-## Get a fresh project
+| Technology | Purpose |
+|---|---|
+| React Native | Mobile application development |
+| Expo | Development framework |
+| TypeScript | Type-safe programming |
+| Expo Router | Navigation |
+| React Context API | Shared state management |
+| Expo Location | Location detection |
+| UmmahAPI | Quran content |
+| Aladhan API | Prayer times and Hijri dates |
 
-When you're ready, run:
+## Getting Started
+
+Follow the instructions below to run MyDeen locally.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js (LTS version compatible with the project's Expo SDK)
+- npm
+- Git
+- Visual Studio Code or another code editor
+- Expo Go on your mobile device, or an iOS/Android simulator
+
+### 1. Clone the Repository
 
 ```bash
-npm run reset-project
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd MyDeen
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### 2. Install Dependencies
 
-### Other setup steps
+```bash
+npm install
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 3. Start the Development Server
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 4. Run the Application
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Choose one of the following options.
 
-## Join the community
+**Physical Device**
 
-Join our community of developers creating universal apps.
+- Download Expo Go from the App Store or Google Play Store.
+- Connect your computer and mobile device to the same Wi-Fi network.
+- Scan the QR code displayed in the terminal.
+- Allow location access when prompted.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Your version of Expo Go must support the project's Expo SDK.
+
+**iOS Simulator (macOS Only)**
+
+- Install Xcode and an iOS simulator.
+- Start the Expo development server.
+- Press `i` in the terminal to launch the application.
+
+**Android Emulator**
+
+- Install Android Studio.
+- Create and launch an Android Virtual Device.
+- Start the Expo development server.
+- Press `a` in the terminal.
+
+## Location Setup for iOS Simulator
+
+MyDeen uses location services to calculate prayer times dynamically. The application does not use hardcoded coordinates.
+
+If prayer times fail to load on the iOS simulator:
+
+1. Open the simulator.
+2. Select **Features → Location** from the macOS menu bar.
+3. Select **Apple** or configure a custom simulated location.
+4. Reload the application.
+5. Allow location permissions when prompted.
+
+Prayer times will update according to the location provided by the simulator.
+
+## Project Structure
+
+```text
+MyDeen/
+├── assets/
+│   └── images/
+├── src/
+│   ├── app/
+│   │   ├── tabs/
+│   │   │   ├── _layout.tsx
+│   │   │   ├── index.tsx
+│   │   │   └── explore.tsx
+│   │   ├── _layout.tsx
+│   │   ├── quran.tsx
+│   │   ├── reader.tsx
+│   │   └── prayer-times.tsx
+│   ├── components/
+│   └── context/
+│       └── PrayerContext.tsx
+├── package.json
+└── README.md
+```
+
+## External APIs
+
+MyDeen retrieves content and prayer schedules using the following APIs:
+
+- [UmmahAPI](https://ummahapi.com/) — Quran content and translations.
+- [Aladhan API](https://aladhan.com/prayer-times-api) — Location-based prayer times and Hijri dates.
+
+An active internet connection is required to retrieve this information.
+
+## Screenshots
+
+Application screenshots will be added as development progresses.
+
+## Development Roadmap
+
+- [x] Home screen and navigation
+- [x] Quran integration
+- [x] Arabic and English translation toggle
+- [x] Automatic location detection
+- [x] Sunni and Shia prayer calculation options
+- [x] Live prayer countdown
+- [ ] Saved calculation preferences
+- [ ] Manual location selection
+- [ ] Hadith collections
+- [ ] Salah and Wudu guides
+- [ ] Islamic audio library
+- [ ] Prayer notifications
+- [ ] Comprehensive device testing
+
+## Disclaimer
+
+MyDeen is an independent personal project and is not affiliated with any existing application or religious organization.
+
+Prayer times may vary depending on geographical location, calculation methods, and local mosque practices. Users are encouraged to consult their local mosque or religious authority when necessary.
+
+The application is currently under development and is not officially available on the App Store or Google Play Store.
+
+---
+
+**MyDeen — Your faith. Your journey.**
